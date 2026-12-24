@@ -59,7 +59,7 @@ export const WholesaleSection: React.FC<{ compact?: boolean }> = ({ compact = fa
   return (
     <section
       id="wholesale"
-      className={`${compact ? 'py-16 md:py-24' : 'py-24 md:py-32'} bg-[#E6EFEA] border-y border-[#2C2621]/8`}
+      className={`${compact ? 'py-16 md:py-24' : 'py-24 md:py-32'} bg-[#DAE6DF] border-y border-[#231C16]/10`}
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api';
+import { DEMO_PRODUCTS } from '../data/demoCatalog';
 import type { Product } from '../types';
 import { setPageSEO } from '../lib/seo';
 import { IntroScene } from '../components/three/IntroScene';
@@ -26,8 +27,8 @@ export const HomePage: React.FC = () => {
     );
     api
       .get<{ products: Product[] }>('/products?limit=24')
-      .then((res) => setProducts(res.products))
-      .catch(() => setProducts([]));
+      .then((res) => setProducts(res.products && res.products.length > 0 ? res.products : DEMO_PRODUCTS))
+      .catch(() => setProducts(DEMO_PRODUCTS));
   }, []);
 
   const newArrivals = products.filter((p) => p.isNewArrival);
@@ -65,7 +66,7 @@ export const HomePage: React.FC = () => {
         title="New Arrivals"
         products={newArrivals.length ? newArrivals : products}
         ctaLink="/shop?sort=newest"
-        bgClass="bg-[#FAF6F0]"
+        bgClass="bg-[#FCF9F5]"
       />
 
       {/* 6. Best-Selling Products */}
@@ -74,7 +75,7 @@ export const HomePage: React.FC = () => {
         title="Best-Selling Styles"
         products={bestSellers.length ? bestSellers : products}
         ctaLink="/shop?bestSeller=true"
-        bgClass="bg-[#F4EEE5]"
+        bgClass="bg-[#F3E8E2]"
       />
 
       {/* 7. Interactive Featured Garment 3D Showcase */}

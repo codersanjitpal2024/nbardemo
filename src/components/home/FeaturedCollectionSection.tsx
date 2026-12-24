@@ -10,14 +10,14 @@ export const FeaturedCollectionSection: React.FC<{ products: Product[] }> = ({ p
   if (featured.length === 0) return null;
 
   return (
-    <section className="py-24 md:py-32 bg-[#FAF6F0] editorial-grain">
+    <section className="py-24 md:py-32 bg-[#FCF9F5] editorial-grain">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <RevealText className="max-w-xl">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#B0915D] mb-3">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#9C7343] font-medium mb-3">
               Curated Highlights
             </p>
-            <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-light text-[#2C2621] leading-[1.06]">
+            <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-light text-[#231C16] leading-[1.06]">
               The Featured Collection
             </h2>
           </RevealText>

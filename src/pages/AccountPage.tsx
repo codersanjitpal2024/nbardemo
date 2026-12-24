@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useToast } from '../components/ui/Toast';
 import { api } from '../lib/api';
+import { DEMO_PRODUCTS } from '../data/demoCatalog';
 import { formatDate, formatINR } from '../lib/utils';
 import { setPageSEO } from '../lib/seo';
 import type { Order, Product } from '../types';
@@ -41,8 +42,11 @@ export const AccountPage: React.FC = () => {
     if (tab === 'wishlist' && wishlistIds.length > 0) {
       api
         .get<{ products: Product[] }>('/products?limit=60')
-        .then((res) => setWishlistProducts(res.products.filter((p) => wishlistIds.includes(p._id))))
-        .catch(() => {});
+        .then((res) => {
+          const pool = res.products && res.products.length > 0 ? res.products : DEMO_PRODUCTS;
+          setWishlistProducts(pool.filter((p) => wishlistIds.includes(p._id)));
+        })
+        .catch(() => setWishlistProducts(DEMO_PRODUCTS.filter((p) => wishlistIds.includes(p._id))));
     } else if (wishlistIds.length === 0) {
       setWishlistProducts([]);
     }

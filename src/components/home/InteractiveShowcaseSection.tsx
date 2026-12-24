@@ -23,7 +23,7 @@ export const InteractiveShowcaseSection: React.FC<{ products: Product[] }> = ({ 
   };
 
   return (
-    <section className="py-24 md:py-32 bg-[#FAF6F0]">
+    <section className="py-24 md:py-32 bg-[#ECE6DD] border-y border-[#231C16]/8">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Interactive 3D Garment Stage */}

@@ -7,7 +7,7 @@ export const Footer: React.FC = () => {
   const { settings } = useSiteSettings();
 
   return (
-    <footer className="bg-[#2C2621] text-[#FAF6F0] pt-20 pb-10">
+    <footer className="bg-[#1E1814] text-[#FCF9F5] pt-20 pb-10">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
           {/* Brand Column */}

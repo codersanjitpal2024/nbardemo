@@ -38,7 +38,7 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
     <article className="group flex flex-col">
       <Link
         to={`/product/${product.slug}`}
-        className="relative block rounded-[1.75rem] overflow-hidden border border-[#2C2621]/8 bg-[#F4EEE5] shadow-[0_8px_28px_-20px_rgba(44,38,33,0.3)] transition-all duration-500 hover:shadow-[0_18px_42px_-20px_rgba(44,38,33,0.36)]"
+        className="relative block rounded-[1.75rem] overflow-hidden border border-[#231C16]/10 bg-white shadow-[0_10px_28px_-20px_rgba(35,28,22,0.32)] transition-all duration-500 hover:shadow-[0_20px_44px_-18px_rgba(35,28,22,0.38)]"
       >
         <GarmentStudioPlate
           garmentType={product.garmentType3D}
@@ -52,17 +52,17 @@ export const ProductCard: React.FC<{ product: Product }> = ({ product }) => {
         {/* Badges */}
         <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
           {discountPct > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#2C2621] text-[#FAF6F0] text-[9.5px] uppercase tracking-[0.14em]">
+            <span className="px-2.5 py-1 rounded-full bg-[#231C16] text-[#FCF9F5] text-[9.5px] uppercase tracking-[0.14em] font-medium">
               -{discountPct}%
             </span>
           )}
           {product.isNewArrival && (
-            <span className="px-2.5 py-1 rounded-full bg-[#FAF6F0]/90 text-[#2C2621] text-[9.5px] uppercase tracking-[0.14em] border border-[#2C2621]/10">
+            <span className="px-2.5 py-1 rounded-full bg-[#C27B63] text-white text-[9.5px] uppercase tracking-[0.14em] font-medium shadow-sm">
               New
             </span>
           )}
           {product.stock <= 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#F2C8B6] text-[#2C2621] text-[9.5px] uppercase tracking-[0.14em]">
+            <span className="px-2.5 py-1 rounded-full bg-[#EBBBA7] text-[#231C16] text-[9.5px] uppercase tracking-[0.14em]">
               Sold Out
             </span>
           )}

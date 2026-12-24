@@ -9,7 +9,7 @@ export const CollectionsPage: React.FC = () => {
   }, []);
 
   return (
-    <main className="pt-20 bg-[#F4EEE5]">
+    <main className="pt-20 bg-[#E4ECE7]">
       <AgeCollectionsSection />
       <WholesaleSection compact />
     </main>

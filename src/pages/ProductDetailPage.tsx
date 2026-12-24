@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { Heart, Minus, Plus, ShoppingBag, Rotate3d, Image as ImageIcon, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { api } from '../lib/api';
+import { DEMO_PRODUCTS } from '../data/demoCatalog';
 import type { Product } from '../types';
 import { formatINR, getDiscountPercent, getEffectivePrice } from '../lib/utils';
 import { setPageSEO, setProductStructuredData } from '../lib/seo';
@@ -32,19 +33,36 @@ export const ProductDetailPage: React.FC = () => {
 
   useEffect(() => {
     setLoading(true);
+    const applyProduct = (prod: Product, rel: Product[]) => {
+      setProduct(prod);
+      setRelated(rel);
+      setSelectedSize(prod.sizes[0] || 'Standard');
+      setSelectedColorIdx(0);
+      setGalleryIdx(0);
+      setViewMode(prod.images.length > 0 ? 'gallery' : '3d');
+      setPageSEO(`${prod.name} | NBAR APPARELS`, prod.shortDescription || prod.description);
+      setProductStructuredData(prod);
+    };
+
     api
       .get<{ product: Product; related: Product[] }>(`/products/${slug}`)
       .then((res) => {
-        setProduct(res.product);
-        setRelated(res.related);
-        setSelectedSize(res.product.sizes[0] || 'Standard');
-        setSelectedColorIdx(0);
-        setGalleryIdx(0);
-        setViewMode(res.product.images.length > 0 ? 'gallery' : '3d');
-        setPageSEO(`${res.product.name} | NBAR APPARELS`, res.product.shortDescription || res.product.description);
-        setProductStructuredData(res.product);
+        if (res.product) applyProduct(res.product, res.related || []);
+        else {
+          const demo = DEMO_PRODUCTS.find((p) => p.slug === slug || p._id === slug) || null;
+          if (demo) {
+            const rel = DEMO_PRODUCTS.filter((p) => p._id !== demo._id && p.category === demo.category).slice(0, 4);
+            applyProduct(demo, rel.length ? rel : DEMO_PRODUCTS.filter((p) => p._id !== demo._id).slice(0, 4));
+          } else setProduct(null);
+        }
       })
-      .catch(() => setProduct(null))
+      .catch(() => {
+        const demo = DEMO_PRODUCTS.find((p) => p.slug === slug || p._id === slug) || null;
+        if (demo) {
+          const rel = DEMO_PRODUCTS.filter((p) => p._id !== demo._id).slice(0, 4);
+          applyProduct(demo, rel);
+        } else setProduct(null);
+      })
       .finally(() => setLoading(false));
 
     return () => setProductStructuredData(null);

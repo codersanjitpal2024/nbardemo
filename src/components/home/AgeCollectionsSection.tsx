@@ -9,16 +9,16 @@ import { RevealText } from '../ui/RevealText';
 
 export const AgeCollectionsSection: React.FC = () => {
   return (
-    <section className="py-24 md:py-32 bg-[#F4EEE5]">
+    <section className="py-24 md:py-32 bg-[#E4ECE7] border-y border-[#231C16]/8">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <RevealText className="text-center max-w-2xl mx-auto mb-16">
-          <p className="text-[11px] uppercase tracking-[0.28em] text-[#B0915D] mb-3">
+          <p className="text-[11px] uppercase tracking-[0.28em] text-[#8C6239] font-medium mb-3">
             Shop By Chapter
           </p>
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-light text-[#2C2621] leading-tight">
+          <h2 className="font-editorial text-4xl sm:text-5xl md:text-6xl font-light text-[#231C16] leading-tight">
             Crafted for every stage from 0 to 10 years.
           </h2>
-          <p className="text-sm text-[#6C6258] mt-4">
+          <p className="text-sm text-[#4F5A53] mt-4">
             Explore silhouettes proportioned gently for babyhood, toddler curiosity, and growing junior confidence.
           </p>
         </RevealText>
@@ -36,7 +36,7 @@ export const AgeCollectionsSection: React.FC = () => {
             >
               <Link
                 to={`/shop?age=${group.id}`}
-                className="block rounded-[2rem] overflow-hidden border border-[#2C2621]/10 bg-[#FAF6F0] shadow-sm transition-shadow duration-500 hover:shadow-xl"
+                className="block rounded-[2rem] overflow-hidden border border-[#231C16]/10 bg-white shadow-[0_12px_32px_-22px_rgba(35,28,22,0.35)] transition-shadow duration-500 hover:shadow-[0_22px_44px_-20px_rgba(35,28,22,0.4)]"
               >
                 <div className="relative overflow-hidden">
                   <GarmentStudioPlate

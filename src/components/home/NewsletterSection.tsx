@@ -24,7 +24,7 @@ export const NewsletterSection: React.FC = () => {
   };
 
   return (
-    <section className="py-24 bg-[#FAF6F0]">
+    <section className="py-24 bg-[#F3E8E2] border-t border-[#231C16]/8">
       <div className="max-w-3xl mx-auto px-6 text-center">
         <RevealText>
           <p className="text-[11px] uppercase tracking-[0.28em] text-[#B0915D] mb-3">

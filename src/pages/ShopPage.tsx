@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { api } from '../lib/api';
+import { DEMO_CATEGORIES, filterDemoProducts } from '../data/demoCatalog';
 import type { Category, Product } from '../types';
 import { AGE_GROUPS } from '../lib/utils';
 import { setPageSEO } from '../lib/seo';
@@ -34,7 +35,10 @@ export const ShopPage: React.FC = () => {
 
   useEffect(() => {
     setPageSEO('Shop Collection | NBAR APPARELS', 'Browse refined baby and children’s clothing for ages 0–10 years.');
-    api.get<{ categories: Category[] }>('/categories').then((r) => setCategories(r.categories)).catch(() => {});
+    api
+      .get<{ categories: Category[] }>('/categories')
+      .then((r) => setCategories(r.categories && r.categories.length > 0 ? r.categories : DEMO_CATEGORIES))
+      .catch(() => setCategories(DEMO_CATEGORIES));
   }, []);
 
   useEffect(() => {
@@ -55,45 +59,55 @@ export const ShopPage: React.FC = () => {
         `/products?${qs.toString()}`
       )
       .then((res) => {
-        setProducts(res.products);
-        setPagination(res.pagination);
+        if (res.products && res.products.length > 0) {
+          setProducts(res.products);
+          setPagination(res.pagination);
+        } else {
+          const fallback = filterDemoProducts({ search, age, category, sort, maxPrice, featured, bestSeller, page, limit: 12 });
+          setProducts(fallback.products);
+          setPagination(fallback.pagination);
+        }
       })
-      .catch(() => setProducts([]))
+      .catch(() => {
+        const fallback = filterDemoProducts({ search, age, category, sort, maxPrice, featured, bestSeller, page, limit: 12 });
+        setProducts(fallback.products);
+        setPagination(fallback.pagination);
+      })
       .finally(() => setLoading(false));
   }, [search, age, category, sort, maxPrice, page, featured, bestSeller]);
 
   const clearAll = () => setParams(new URLSearchParams());
 
   return (
-    <main className="pt-28 pb-24 min-h-screen bg-[#FAF6F0]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        {/* Header */}
-        <div className="mb-10 pb-8 border-b border-[#2C2621]/10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <main className="pt-20 pb-24 min-h-screen bg-[#FCF9F5]">
+      {/* Rich Pastel Header Band */}
+      <div className="bg-[#E4ECE7] border-b border-[#231C16]/10 mb-10">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.28em] text-[#B0915D] mb-2">
+            <p className="text-[11px] uppercase tracking-[0.28em] text-[#8C6239] font-medium mb-2">
               NBAR APPARELS Store
             </p>
-            <h1 className="font-editorial text-5xl md:text-6xl font-light text-[#2C2621]">
+            <h1 className="font-editorial text-5xl md:text-6xl font-light text-[#231C16]">
               {age !== 'all' ? `Ages ${age} Years` : category !== 'all' ? category : 'All Garments'}
             </h1>
-            <p className="text-sm text-[#6C6258] mt-2">{pagination.total} styles available</p>
+            <p className="text-sm text-[#4F5A53] mt-2">{pagination.total} styles available</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#8A7E70] absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#6C6258] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
                 onChange={(e) => updateParam('search', e.target.value)}
                 placeholder="Search garments…"
-                className="pl-10 pr-4 py-2.5 rounded-full border border-[#2C2621]/15 bg-white text-sm w-56 focus:outline-none focus:border-[#2C2621]"
+                className="pl-10 pr-4 py-2.5 rounded-full border border-[#231C16]/15 bg-white text-sm w-56 focus:outline-none focus:border-[#231C16]"
               />
             </div>
 
             <select
               value={sort}
               onChange={(e) => updateParam('sort', e.target.value)}
-              className="px-4 py-2.5 rounded-full border border-[#2C2621]/15 bg-white text-xs uppercase tracking-[0.12em] focus:outline-none"
+              className="px-4 py-2.5 rounded-full border border-[#231C16]/15 bg-white text-xs uppercase tracking-[0.12em] focus:outline-none"
             >
               <option value="newest">Sort: Newest</option>
               <option value="price_asc">Price: Low to High</option>
@@ -103,12 +117,15 @@ export const ShopPage: React.FC = () => {
 
             <button
               onClick={() => setFiltersOpen(!filtersOpen)}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#2C2621]/20 text-xs uppercase tracking-[0.14em]"
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#231C16]/20 text-xs uppercase tracking-[0.14em]"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" /> Filters
             </button>
           </div>
         </div>
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Sidebar Filters */}

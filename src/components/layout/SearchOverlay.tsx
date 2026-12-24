@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Search, X, ArrowRight } from 'lucide-react';
 import { api } from '../../lib/api';
+import { filterDemoProducts } from '../../data/demoCatalog';
 import type { Product } from '../../types';
 import { formatINR, getEffectivePrice } from '../../lib/utils';
 import { GarmentStudioPlate } from '../ui/GarmentStudioPlate';
@@ -25,9 +26,13 @@ export const SearchOverlay: React.FC<{ open: boolean; onClose: () => void }> = (
         const res = await api.get<{ products: Product[] }>(
           `/products?search=${encodeURIComponent(query)}&limit=6`
         );
-        setResults(res.products);
+        if (res.products && res.products.length > 0) {
+          setResults(res.products);
+        } else {
+          setResults(filterDemoProducts({ search: query, limit: 6 }).products);
+        }
       } catch {
-        setResults([]);
+        setResults(filterDemoProducts({ search: query, limit: 6 }).products);
       } finally {
         setLoading(false);
       }

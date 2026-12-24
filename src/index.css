@@ -4,33 +4,36 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-cream: #FAF6F0;
-  --color-ivory: #F4EEE5;
-  --color-sand: #E8DFD1;
-  --color-beige: #D8C7B2;
-  --color-peach: #F2C8B6;
-  --color-butter: #F3E0A4;
-  --color-mint: #C3DCD0;
-  --color-sky: #B6CFE2;
-  --color-lavender: #D3C6E2;
-  --color-ink: #2C2621;
-  --color-ink-muted: #6C6258;
-  --color-brass: #B0915D;
+  --color-cream: #FCF9F5;
+  --color-ivory: #F4EDE3;
+  --color-sand: #E8DDD0;
+  --color-beige: #D5C1AB;
+  --color-peach: #EBBBA7;
+  --color-butter: #EFD994;
+  --color-mint: #B6D3C5;
+  --color-sky: #A6C3DA;
+  --color-lavender: #C7B6DA;
+  --color-ink: #231C16;
+  --color-ink-muted: #5F5347;
+  --color-brass: #9C7343;
+  --color-terracotta: #C27B63;
+  --color-sage-band: #E4ECE7;
+  --color-blush-band: #F3E8E2;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF6F0;
-    color: #2C2621;
+    background-color: #FCF9F5;
+    color: #231C16;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
-    background-color: #FAF6F0;
-    color: #2C2621;
+    background-color: #FCF9F5;
+    color: #231C16;
   }
 
   h1, h2, h3, .font-editorial {
