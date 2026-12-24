@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FAF6F0;
+  --color-ivory: #F4EEE5;
+  --color-sand: #E8DFD1;
+  --color-beige: #D8C7B2;
+  --color-peach: #F2C8B6;
+  --color-butter: #F3E0A4;
+  --color-mint: #C3DCD0;
+  --color-sky: #B6CFE2;
+  --color-lavender: #D3C6E2;
+  --color-ink: #2C2621;
+  --color-ink-muted: #6C6258;
+  --color-brass: #B0915D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F0;
+    color: #2C2621;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF6F0;
+    color: #2C2621;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EEE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC2B1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B0915D;
+}
+
+/* Subtle paper grain overlay */
+.editorial-grain {
+  background-image: radial-gradient(rgba(44, 38, 33, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom hairline glass surface */
+.glass-cream {
+  background: rgba(250, 246, 240, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(44, 38, 33, 0.08);
+}
+
+/* Hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
