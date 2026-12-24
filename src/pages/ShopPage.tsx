@@ -10,10 +10,21 @@ import { ProductCard } from '../components/shop/ProductCard';
 
 export const ShopPage: React.FC = () => {
   const [params, setParams] = useSearchParams();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [pagination, setPagination] = useState({ total: 0, page: 1, pages: 1 });
+  const initialDemo = filterDemoProducts({
+    search: params.get('search') || '',
+    age: params.get('age') || 'all',
+    category: params.get('category') || 'all',
+    sort: params.get('sort') || 'newest',
+    maxPrice: params.get('maxPrice') || '',
+    featured: params.get('featured') || '',
+    bestSeller: params.get('bestSeller') || '',
+    page: Number(params.get('page') || 1),
+    limit: 12,
+  });
+  const [products, setProducts] = useState<Product[]>(initialDemo.products);
+  const [categories, setCategories] = useState<Category[]>(DEMO_CATEGORIES);
+  const [loading, setLoading] = useState(false);
+  const [pagination, setPagination] = useState(initialDemo.pagination);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const search = params.get('search') || '';
@@ -42,7 +53,12 @@ export const ShopPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    setLoading(true);
+    // Always display instant filtered demo results first so the page is never blank
+    const demoFallback = filterDemoProducts({ search, age, category, sort, maxPrice, featured, bestSeller, page, limit: 12 });
+    setProducts(demoFallback.products);
+    setPagination(demoFallback.pagination);
+    setLoading(false);
+
     const qs = new URLSearchParams();
     if (search) qs.set('search', search);
     if (age !== 'all') qs.set('age', age);
@@ -54,26 +70,24 @@ export const ShopPage: React.FC = () => {
     qs.set('page', String(page));
     qs.set('limit', '12');
 
+    let cancelled = false;
     api
       .get<{ products: Product[]; pagination: { total: number; page: number; pages: number } }>(
         `/products?${qs.toString()}`
       )
       .then((res) => {
-        if (res.products && res.products.length > 0) {
+        if (!cancelled && Array.isArray(res.products) && res.products.length > 0) {
           setProducts(res.products);
           setPagination(res.pagination);
-        } else {
-          const fallback = filterDemoProducts({ search, age, category, sort, maxPrice, featured, bestSeller, page, limit: 12 });
-          setProducts(fallback.products);
-          setPagination(fallback.pagination);
         }
       })
       .catch(() => {
-        const fallback = filterDemoProducts({ search, age, category, sort, maxPrice, featured, bestSeller, page, limit: 12 });
-        setProducts(fallback.products);
-        setPagination(fallback.pagination);
-      })
-      .finally(() => setLoading(false));
+        // Keep demo catalog visible seamlessly when backend is offline
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [search, age, category, sort, maxPrice, page, featured, bestSeller]);
 
   const clearAll = () => setParams(new URLSearchParams());

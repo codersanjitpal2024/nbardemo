@@ -25,7 +25,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     credentials: 'include',
   });
 
+  const contentType = res.headers.get('content-type') || '';
   const text = await res.text();
+
+  // Protect against SPA hosts (Vercel/Netlify) returning index.html for /api/* routes
+  if (!contentType.includes('application/json')) {
+    throw new Error('Backend API unavailable (non-JSON response).');
+  }
+
   const data = text ? JSON.parse(text) : {};
   if (!res.ok) {
     throw new Error(data.message || `Request failed (${res.status})`);

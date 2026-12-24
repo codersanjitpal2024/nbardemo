@@ -16,7 +16,7 @@ import { NewsletterSection } from '../components/home/NewsletterSection';
 import { ErrorBoundary } from '../components/ui/ErrorBoundary';
 
 export const HomePage: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(DEMO_PRODUCTS);
   const [replayKey, setReplayKey] = useState(0);
   const [forceIntro, setForceIntro] = useState(false);
 
